@@ -50,6 +50,7 @@ opsguard-server = "opsguard.server:main"
 include = ["opsguard*", "eval*", "demo_service*"]
 
 [tool.pytest.ini_options]
+pythonpath = ["."]
 testpaths = ["tests", "demo_service"]
 addopts = "-v"
 

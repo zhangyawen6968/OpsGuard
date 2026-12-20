@@ -34,7 +34,7 @@ jobs:
         run: ruff check opsguard eval tests demo_service
 
       - name: Run unit test suite (Safety Hooks, Convergence, HITL, Orchestrator)
-        run: pytest -v tests demo_service
+        run: python -m pytest -v tests demo_service
 
       - name: Validate 13-scenario (23-round) evaluation fixtures
         run: python -m eval.run --dry-run
