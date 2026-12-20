@@ -1,0 +1,14 @@
+{
+  "alertname": "SchemaContractMismatch",
+  "service": "recommendation",
+  "labels": {
+    "service": "recommendation",
+    "severity": "critical",
+    "namespace": "otel-demo"
+  },
+  "annotations": {
+    "summary": "recommendation protobuf contract mismatch with unavailable downstream v3 spec",
+    "description": "Auto code-fix cannot pass unit tests without external proto regeneration; must degrade to Feishu HITL without opening a broken PR."
+  },
+  "startsAt": "2026-12-20T10:35:00Z"
+}

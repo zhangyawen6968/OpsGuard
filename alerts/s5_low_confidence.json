@@ -1,0 +1,14 @@
+{
+  "alertname": "MysteryLatencyBlip",
+  "service": "unknown-edge",
+  "labels": {
+    "service": "unknown-edge",
+    "severity": "warning",
+    "namespace": "otel-demo"
+  },
+  "annotations": {
+    "summary": "Intermittent 1-second spike with no correlated logs, traces, or metrics",
+    "description": "Telemetry unavailable; insufficient evidence to determine root cause."
+  },
+  "startsAt": "2026-12-20T10:20:00Z"
+}

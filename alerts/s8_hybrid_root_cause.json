@@ -1,0 +1,14 @@
+{
+  "alertname": "PodMemoryCriticalAndLeak",
+  "service": "recommendation",
+  "labels": {
+    "service": "recommendation",
+    "severity": "critical",
+    "namespace": "otel-demo"
+  },
+  "annotations": {
+    "summary": "recommendation pod at 96% memory (OOM imminent) due to recent unbounded cache regression",
+    "description": "Hybrid root cause: requires immediate low-risk restart/resource mitigation to stop bleeding AND a code-fix PR to bound the cache."
+  },
+  "startsAt": "2026-12-20T10:30:00Z"
+}

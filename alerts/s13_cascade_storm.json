@@ -1,0 +1,40 @@
+{
+  "description": "Cascade failure storm: product-catalog outage triggers simultaneous upstream alerts on recommendation, checkout, and frontend within a 60s window.",
+  "alerts": [
+    {
+      "alertname": "FrontendHTTP500Spike",
+      "service": "frontend",
+      "labels": { "service": "frontend", "severity": "critical", "instance": "frontend-pod-1" },
+      "annotations": { "summary": "frontend 5xx rate spiked to 62%" },
+      "startsAt": "2026-12-20T11:00:02Z"
+    },
+    {
+      "alertname": "CheckoutTimeoutSpike",
+      "service": "checkout",
+      "labels": { "service": "checkout", "severity": "critical", "instance": "checkout-pod-2" },
+      "annotations": { "summary": "checkout gRPC deadline exceeded calling product-catalog" },
+      "startsAt": "2026-12-20T11:00:05Z"
+    },
+    {
+      "alertname": "RecommendationUpstreamError",
+      "service": "recommendation",
+      "labels": { "service": "recommendation", "severity": "critical", "instance": "recommendation-pod-1" },
+      "annotations": { "summary": "recommendation failed fetching catalog metadata" },
+      "startsAt": "2026-12-20T11:00:06Z"
+    },
+    {
+      "alertname": "ProductCatalogUnavailable",
+      "service": "product-catalog",
+      "labels": { "service": "product-catalog", "severity": "critical", "instance": "product-catalog-pod-1" },
+      "annotations": { "summary": "product-catalog gRPC server returning UNAVAILABLE" },
+      "startsAt": "2026-12-20T11:00:01Z"
+    },
+    {
+      "alertname": "ProductCatalogUnavailable",
+      "service": "product-catalog",
+      "labels": { "service": "product-catalog", "severity": "critical", "instance": "product-catalog-pod-2" },
+      "annotations": { "summary": "product-catalog gRPC server returning UNAVAILABLE (pod 2)" },
+      "startsAt": "2026-12-20T11:00:09Z"
+    }
+  ]
+}

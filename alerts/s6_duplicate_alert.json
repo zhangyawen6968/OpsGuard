@@ -1,0 +1,14 @@
+{
+  "alertname": "HighCPUThrottling",
+  "service": "ad",
+  "labels": {
+    "service": "ad",
+    "severity": "warning",
+    "namespace": "otel-demo"
+  },
+  "annotations": {
+    "summary": "Duplicate firing of ad service CPU throttling within dedup TTL window",
+    "description": "Should be suppressed by idempotency fingerprint deduplication."
+  },
+  "startsAt": "2026-12-20T10:06:00Z"
+}

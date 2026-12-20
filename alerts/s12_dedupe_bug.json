@@ -1,0 +1,14 @@
+{
+  "alertname": "DuplicateItemsInRecommendation",
+  "service": "recommendation",
+  "labels": {
+    "service": "recommendation",
+    "severity": "warning",
+    "namespace": "otel-demo"
+  },
+  "annotations": {
+    "summary": "recommendation API returning duplicate product IDs in top-N list",
+    "description": "Suspect deduplication regression in dedupe.py."
+  },
+  "startsAt": "2026-12-20T10:50:00Z"
+}

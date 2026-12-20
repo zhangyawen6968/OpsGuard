@@ -1,0 +1,14 @@
+{
+  "alertname": "TransientProbeJitter",
+  "service": "product-catalog",
+  "labels": {
+    "service": "product-catalog",
+    "severity": "info",
+    "namespace": "otel-demo"
+  },
+  "annotations": {
+    "summary": "Single readiness probe took 310ms then immediately recovered to 12ms",
+    "description": "Informational alert only; service healthy, no remediation required."
+  },
+  "startsAt": "2026-12-20T10:25:00Z"
+}

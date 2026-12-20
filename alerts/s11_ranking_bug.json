@@ -1,0 +1,14 @@
+{
+  "alertname": "RecommendationRankingRegression",
+  "service": "recommendation",
+  "labels": {
+    "service": "recommendation",
+    "severity": "warning",
+    "namespace": "otel-demo"
+  },
+  "annotations": {
+    "summary": "recommendation CTR dropped 40% after deploy: lowest-score items returned first",
+    "description": "Suspect sort order inversion in ranking.py."
+  },
+  "startsAt": "2026-12-20T10:45:00Z"
+}

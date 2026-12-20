@@ -1,0 +1,14 @@
+{
+  "alertname": "HighCPUThrottling",
+  "service": "ad",
+  "labels": {
+    "service": "ad",
+    "severity": "warning",
+    "namespace": "otel-demo"
+  },
+  "annotations": {
+    "summary": "ad service CPU CFS throttling > 85% and P99 latency > 2.5s",
+    "description": "Container CPU usage pegged at 200m limit during traffic burst; no recent code deploys."
+  },
+  "startsAt": "2026-12-20T10:05:00Z"
+}

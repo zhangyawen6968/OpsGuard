@@ -1,0 +1,15 @@
+{
+  "alertname": "KafkaConsumerLagHigh",
+  "service": "kafka",
+  "labels": {
+    "service": "kafka",
+    "severity": "critical",
+    "namespace": "otel-demo",
+    "consumer_group": "fraud-detection"
+  },
+  "annotations": {
+    "summary": "Kafka orders topic consumer lag exceeded 150,000 messages",
+    "description": "fraud-detection consumer throughput dropped sharply; stateful broker partition rebalance suspected."
+  },
+  "startsAt": "2026-12-20T10:10:00Z"
+}

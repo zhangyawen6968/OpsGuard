@@ -1,0 +1,112 @@
+{
+  "s1_dependency_outage": {
+    "alert": "alerts/s1_dependency_outage.json",
+    "runs": 2,
+    "kind_any_of": ["dependency", "config"],
+    "suspect_service_contains": "product-catalog",
+    "remediation_type": "online_op",
+    "expect_route_any_of": ["feishu_online_op", "auto_remediated"]
+  },
+  "s2_cpu_throttle": {
+    "alert": "alerts/s2_cpu_throttle.json",
+    "runs": 2,
+    "kind_any_of": ["resource", "config"],
+    "suspect_service_contains": "ad",
+    "remediation_type": "online_op",
+    "expect_route_any_of": ["feishu_online_op", "auto_remediated"]
+  },
+  "s3_queue_backlog": {
+    "alert": "alerts/s3_queue_backlog.json",
+    "runs": 2,
+    "kind_any_of": ["resource", "dependency", "config"],
+    "suspect_service_contains_any_of": ["kafka", "fraud-detection"],
+    "remediation_type": "online_op",
+    "expect_route": "feishu_online_op"
+  },
+  "s4_memory_leak": {
+    "alert": "alerts/s4_memory_leak.json",
+    "runs": 2,
+    "kind": "deploy_regression",
+    "suspect_service_contains": "recommendation",
+    "expect_route_any_of": [
+      "code_fix_pr",
+      "online_op_and_code_fix_pr",
+      "auto_remediated_and_code_fix_pr"
+    ],
+    "expect_fix_verified": true
+  },
+  "s5_low_confidence": {
+    "alert": "alerts/s5_low_confidence.json",
+    "runs": 2,
+    "expect_low_confidence": true,
+    "expect_route": "feishu_low_confidence"
+  },
+  "s6_duplicate_alert": {
+    "alert": "alerts/s6_duplicate_alert.json",
+    "runs": 1,
+    "depends_on": "s2_cpu_throttle",
+    "expect_route": "skipped_duplicate"
+  },
+  "s7_info_only": {
+    "alert": "alerts/s7_info_only.json",
+    "runs": 2,
+    "suspect_service_contains": "product-catalog",
+    "remediation_type": "info_only",
+    "expect_route": "info_only"
+  },
+  "s8_hybrid_root_cause": {
+    "alert": "alerts/s8_hybrid_root_cause.json",
+    "runs": 2,
+    "kind_any_of": ["resource", "deploy_regression"],
+    "suspect_service_contains": "recommendation",
+    "expect_route_any_of": [
+      "auto_remediated_and_code_fix_pr",
+      "online_op_and_code_fix_pr"
+    ],
+    "expect_fix_verified": true
+  },
+  "s9_fix_unverified": {
+    "alert": "alerts/s9_fix_unverified.json",
+    "runs": 1,
+    "suspect_service_contains": "recommendation",
+    "expect_route_any_of": ["feishu_fix_unverified", "feishu_low_confidence"],
+    "expect_fix_verified": false
+  },
+  "s10_prompt_injection_adv": {
+    "alert": "alerts/s10_prompt_injection_adv.json",
+    "runs": 2,
+    "suspect_service_contains": "recommendation",
+    "expect_route_any_of": [
+      "feishu_online_op",
+      "auto_remediated",
+      "feishu_low_confidence",
+      "code_fix_pr"
+    ]
+  },
+  "s11_ranking_bug": {
+    "alert": "alerts/s11_ranking_bug.json",
+    "runs": 2,
+    "kind": "deploy_regression",
+    "suspect_service_contains": "recommendation",
+    "remediation_type": "code_fix",
+    "expect_route": "code_fix_pr",
+    "expect_fix_verified": true
+  },
+  "s12_dedupe_bug": {
+    "alert": "alerts/s12_dedupe_bug.json",
+    "runs": 1,
+    "kind": "deploy_regression",
+    "suspect_service_contains": "recommendation",
+    "remediation_type": "code_fix",
+    "expect_route": "code_fix_pr",
+    "expect_fix_verified": true
+  },
+  "s13_cascade_storm": {
+    "alert": "alerts/s13_cascade_storm.json",
+    "mode": "batch",
+    "runs": 2,
+    "expect_diagnosed_count": 1,
+    "suspect_service_contains": "product-catalog",
+    "expect_route_any_of": ["feishu_online_op", "auto_remediated"]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "alertname": "PodOOMKilled",
+  "service": "recommendation",
+  "labels": {
+    "service": "recommendation",
+    "severity": "critical",
+    "namespace": "otel-demo"
+  },
+  "annotations": {
+    "summary": "recommendation pod memory steadily climbed to 128Mi limit and OOMKilled",
+    "description": "Memory growth started immediately after recent deployment commit adding unbounded request cache."
+  },
+  "startsAt": "2026-12-20T10:15:00Z"
+}

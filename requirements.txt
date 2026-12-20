@@ -1,0 +1,18 @@
+# Core Agent SDK & Structured Output
+claude-agent-sdk>=0.1.0
+pydantic>=2.0
+python-dotenv>=1.0
+
+# FastAPI HITL Callback & Alert Webhook Server
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+httpx>=0.27.0
+
+# Incident Experience Store (Milvus + BGE Embedding)
+pymilvus>=2.4.0
+sentence-transformers>=2.2.0
+modelscope>=1.9.0
+
+# Testing
+pytest>=8.0.0
+pytest-asyncio>=0.23.0
