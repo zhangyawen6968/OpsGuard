@@ -1,8 +1,8 @@
 """Unit tests for time-window alert aggregation and call-chain topology convergence."""
 from __future__ import annotations
 
-from opsguard.core.convergence import AlertConvergenceEngine, TopologyGraph, load_alert
 from opsguard import config
+from opsguard.core.convergence import AlertConvergenceEngine, TopologyGraph, load_alert
 
 
 def test_cascade_storm_topology_convergence() -> None:
